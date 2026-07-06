@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevCode Studio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/editor.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <span class="logo">DevCode Studio</span>
+      <nav class="nav">
+        <button class="nav-btn active" data-view="editor">Editor</button>
+        <button class="nav-btn" data-view="exercises">Exercícios</button>
+        <button class="nav-btn nav-btn--soon" data-view="java" disabled title="Em breve">Java</button>
+      </nav>
+      <button id="btn-run" class="btn-run">▶ RUN</button>
+    </header>
+
+    <main id="view-editor" class="view active">
+      <section class="workspace">
+        <div class="panel-label">main.js</div>
+        <div id="main-editor" class="code-editor"></div>
+      </section>
+
+      <section class="console-area">
+        <div class="console-header">
+          <span class="panel-label">Console</span>
+          <button id="btn-clear-console" class="btn-ghost">Limpar</button>
+        </div>
+        <div id="console-output" class="console-output"></div>
+      </section>
+    </main>
+
+    <main id="view-exercises" class="view">
+      <aside class="exercise-list">
+        <h2>Desafios JS</h2>
+        <ul id="exercise-items"></ul>
+      </aside>
+
+      <section class="exercise-workspace">
+        <div id="exercise-prompt" class="exercise-prompt"></div>
+        <div id="exercise-editor" class="code-editor exercise-editor"></div>
+        <div class="exercise-actions">
+          <button id="btn-check" class="btn-check">Verificar</button>
+          <span id="exercise-feedback" class="exercise-feedback"></span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <iframe id="sandbox" sandbox="allow-scripts" title="Sandbox" hidden></iframe>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

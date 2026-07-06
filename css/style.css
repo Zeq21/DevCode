@@ -1,0 +1,361 @@
+/* DevConsole IDE — tema escuro minimalista */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #1e1e1e;
+  --panel: #252526;
+  --sidebar: #2d2d2d;
+  --border: #3c3c3c;
+  --text: #d4d4d4;
+  --muted: #858585;
+  --accent: #007acc;
+  --accent-hover: #1a8ad4;
+  --success: #4ec9b0;
+  --error: #f48771;
+  --hint: #dcdcaa;
+  --console-bg: #1a1a1a;
+  --gutter-bg: #1e1e1e;
+  --line-number: #858585;
+  --mono: Consolas, "Fira Code", "Courier New", monospace;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  height: 44px;
+  background: var(--sidebar);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 14px;
+  margin-right: auto;
+  letter-spacing: -0.02em;
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.nav-btn:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--border);
+}
+
+.nav-btn.active {
+  color: var(--text);
+  background: var(--panel);
+}
+
+.nav-btn--soon {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-run {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 6px 18px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.btn-run:hover {
+  background: var(--accent-hover);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 2px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.btn-ghost:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+.panel-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* Views */
+.view {
+  display: none;
+  flex: 1;
+  overflow: hidden;
+}
+
+.view.active {
+  display: flex;
+}
+
+/* Editor view: editor em cima, console embaixo */
+#view-editor {
+  flex-direction: column;
+}
+
+.workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.workspace > .panel-label {
+  padding: 6px 14px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Console */
+.console-area {
+  height: 220px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--console-bg);
+}
+
+.console-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.console-output {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 14px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.console-line {
+  padding: 2px 0;
+  word-break: break-word;
+}
+
+.console-line--log {
+  color: var(--text);
+}
+
+.console-line--log::before {
+  content: "› ";
+  color: var(--muted);
+}
+
+.console-line--warn {
+  color: var(--hint);
+}
+
+.console-line--warn::before {
+  content: "⚠ ";
+}
+
+.console-line--error .console-tech {
+  color: var(--error);
+}
+
+.console-line--error .console-explain {
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.console-line--error .console-hint {
+  color: var(--hint);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.console-line--info {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.console-empty {
+  color: var(--muted);
+  font-style: italic;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 13px;
+}
+
+/* Exercises */
+#view-exercises {
+  flex-direction: row;
+}
+
+.exercise-list {
+  width: 220px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  padding: 16px 12px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.exercise-list h2 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.exercise-list ul {
+  list-style: none;
+}
+
+.exercise-list li {
+  padding: 8px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+.exercise-list li:hover {
+  background: var(--border);
+}
+
+.exercise-list li.active {
+  background: #094771;
+}
+
+.exercise-workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.exercise-prompt {
+  padding: 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  line-height: 1.6;
+}
+
+.exercise-prompt strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.exercise-prompt code {
+  background: var(--bg);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--hint);
+}
+
+.exercise-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.btn-check {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn-check:hover {
+  background: var(--accent-hover);
+}
+
+.exercise-feedback {
+  font-size: 13px;
+}
+
+.exercise-feedback.ok {
+  color: var(--success);
+}
+
+.exercise-feedback.fail {
+  color: var(--error);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .console-area {
+    height: 160px;
+  }
+
+  #view-exercises {
+    flex-direction: column;
+  }
+
+  .exercise-list {
+    width: 100%;
+    max-height: 140px;
+  }
+}

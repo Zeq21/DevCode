@@ -1,0 +1,96 @@
+/* Editor — VS Code dark + line numbers + syntax highlight */
+
+.code-editor {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  background: var(--bg);
+  min-height: 0;
+}
+
+/* Gutter de line numbers */
+.line-numbers-gutter {
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--gutter-bg);
+  border-right: 1px solid var(--border);
+  min-width: 48px;
+}
+
+.line-numbers-inner {
+  padding: 14px 10px 14px 14px;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--line-number);
+  text-align: right;
+  white-space: pre;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Área de código */
+.editor-scroll {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.code-highlight,
+.editor-scroll textarea {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 14px;
+  margin: 0;
+  border: none;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+  word-wrap: normal;
+}
+
+.code-highlight {
+  pointer-events: none;
+  color: var(--text);
+  background: transparent;
+}
+
+.code-highlight code {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.editor-scroll textarea {
+  resize: none;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--text);
+  z-index: 1;
+}
+
+.editor-scroll textarea::selection {
+  background: rgba(0, 122, 204, 0.35);
+}
+
+/* Syntax tokens */
+.hl-keyword  { color: #569cd6; }
+.hl-string   { color: #ce9178; }
+.hl-number   { color: #b5cea8; }
+.hl-comment  { color: #6a9955; font-style: italic; }
+.hl-builtin  { color: #dcdcaa; }
+.hl-text     { color: #d4d4d4; }
+
+.exercise-editor {
+  min-height: 200px;
+  flex: 1;
+}
